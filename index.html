@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BURNOUT BURGERS — Street Food Légendaire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red:    #FF2D2D;
+      --yellow: #FFD600;
+      --black:  #0D0D0D;
+      --white:  #F5F0E8;
+      --orange: #FF6B1A;
+      --green:  #00E676;
+    }
+
+```
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 20px; height: 20px;
+  background: var(--yellow);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, background 0.2s;
+  mix-blend-mode: difference;
+}
+.cursor.big { transform: translate(-50%, -50%) scale(3); background: var(--red); }
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1000; opacity: 0.35;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(13,13,13,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--yellow);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; letter-spacing: 3px;
+  color: var(--yellow);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--red); }
+nav ul { list-style: none; display: flex; gap: 36px; }
+nav ul li a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1rem;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--white); text-decoration: none;
+  transition: color 0.2s;
+}
+nav ul li a:hover { color: var(--yellow); }
+.nav-cta {
+  background: var(--red);
+  color: var(--white) !important;
+  padding: 10px 24px;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--yellow) !important; color: var(--black) !important; }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 100px 48px 60px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, #3a0a0a 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 30%, #2a2000 0%, transparent 50%),
+              var(--black);
+}
+.hero-stripes {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    transparent, transparent 40px,
+    rgba(255,214,0,0.03) 40px, rgba(255,214,0,0.03) 42px
+  );
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 700px;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+  padding: 6px 16px; margin-bottom: 20px;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 14vw, 11rem);
+  line-height: 0.9;
+  color: var(--white);
+  text-shadow: 6px 6px 0 var(--red);
+  margin-bottom: 24px;
+}
+.hero-title em { color: var(--yellow); font-style: normal; display: block; }
+.hero-sub {
+  font-size: 1.1rem; font-weight: 500;
+  color: rgba(245,240,232,0.7);
+  max-width: 420px; line-height: 1.6;
+  margin-bottom: 40px;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1rem;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 16px 36px; text-decoration: none;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition: all 0.2s; cursor: none;
+}
+.btn-primary { background: var(--yellow); color: var(--black); }
+.btn-primary:hover { background: var(--red); color: var(--white); transform: translateY(-2px); }
+.btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--white); }
+.btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); }
+
+.hero-visual {
+  position: absolute; right: -20px; top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(12rem, 28vw, 26rem);
+  opacity: 0.06; user-select: none;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(-50%) rotate(-5deg)} 50%{transform:translateY(-54%) rotate(3deg)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+
+.scroll-hint {
+  position: absolute; bottom: 30px; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem; letter-spacing: 3px;
+  color: rgba(255,255,255,0.4); text-transform: uppercase;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.scroll-hint::after {
+  content: ''; width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--yellow), transparent);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* SECTION COMMON */
+section { padding: 100px 48px; position: relative; }
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--yellow); margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+  margin-bottom: 60px;
+}
+
+/* MENU */
+#menu { background: #111; }
+.menu-filters {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px;
+}
+.filter-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.85rem;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 10px 20px; border: 2px solid rgba(255,255,255,0.2);
+  background: transparent; color: var(--white);
+  cursor: none; transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  border-color: var(--yellow); color: var(--yellow);
+  background: rgba(255,214,0,0.08);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2px;
+}
+.menu-card {
+  background: #0D0D0D;
+  padding: 32px;
+  border-left: 3px solid transparent;
+  transition: all 0.25s;
+  position: relative; overflow: hidden;
+}
+.menu-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,214,0,0.05), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.menu-card:hover { border-left-color: var(--yellow); transform: translateX(4px); }
+.menu-card:hover::before { opacity: 1; }
+.card-emoji { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+.card-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1.4rem;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--white); margin-bottom: 8px;
+}
+.card-desc {
+  font-size: 0.9rem; color: rgba(245,240,232,0.55);
+  line-height: 1.5; margin-bottom: 20px;
+}
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.card-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem; color: var(--yellow); letter-spacing: 2px;
+}
+.card-badge {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+  padding: 4px 10px;
+}
+.badge-hot { background: var(--red); color: white; }
+.badge-new { background: var(--green); color: var(--black); }
+.badge-vege { background: #00b300; color: white; }
+
+/* GALLERY */
+#gallery { background: var(--black); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(3, 180px);
+  gap: 4px;
+}
+.g-item {
+  overflow: hidden; position: relative;
+  background: #1a1a1a;
+}
+.g-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+.g-item:nth-child(2) { grid-column: span 4; }
+.g-item:nth-child(3) { grid-column: span 3; }
+.g-item:nth-child(4) { grid-column: span 4; }
+.g-item:nth-child(5) { grid-column: span 3; grid-row: span 2; }
+.g-item:nth-child(6) { grid-column: span 7; grid-row: span 1; }
+.g-item:nth-child(7) { grid-column: span 4; }
+.g-emoji {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  filter: grayscale(0.3);
+  transition: transform 0.4s ease;
+}
+.g-item:hover .g-emoji { transform: scale(1.15); }
+.g-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.85), transparent);
+  opacity: 0; transition: opacity 0.3s;
+  display: flex; align-items: flex-end; padding: 16px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--yellow);
+}
+.g-item:hover .g-overlay { opacity: 1; }
+
+/* RESERVATION */
+#reservation {
+  background: #0a0a0a;
+  border-top: 3px solid var(--yellow);
+}
+.resa-wrapper {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: start;
+}
+.resa-info h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem; color: var(--yellow);
+  margin-bottom: 16px; letter-spacing: 2px;
+}
+.resa-info p {
+  color: rgba(245,240,232,0.6); line-height: 1.7; margin-bottom: 24px;
+}
+.info-line {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600; font-size: 1rem;
+  letter-spacing: 1px;
+}
+.info-icon { font-size: 1.2rem; }
+.resa-form { display: flex; flex-direction: column; gap: 20px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.8rem;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+.field input, .field select, .field textarea {
+  background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 2px solid rgba(255,214,0,0.3);
+  color: var(--white); padding: 14px 16px;
+  font-family: 'Barlow', sans-serif; font-size: 0.95rem;
+  outline: none; transition: border-color 0.2s;
+  appearance: none; cursor: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-bottom-color: var(--yellow);
+}
+.field select option { background: #1a1a1a; }
+.field textarea { resize: vertical; min-height: 100px; }
+.submit-btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem; letter-spacing: 3px;
+  background: var(--yellow); color: var(--black);
+  border: none; padding: 18px;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  cursor: none; transition: all 0.25s;
+  margin-top: 8px;
+}
+.submit-btn:hover { background: var(--red); color: white; transform: translateY(-2px); }
+.form-success {
+  display: none; text-align: center; padding: 32px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; color: var(--green); letter-spacing: 3px;
+}
+
+/* FOOTER */
+footer {
+  background: #050505;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 24px;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem; letter-spacing: 4px;
+  color: var(--yellow);
+}
+.footer-logo span { color: var(--red); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600; font-size: 0.85rem;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--yellow); }
+.footer-copy {
+  font-size: 0.8rem; color: rgba(255,255,255,0.2);
+  letter-spacing: 1px;
+}
+
+/* SCROLL ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  nav ul { display: none; }
+  section { padding: 80px 20px; }
+  #hero { padding: 100px 20px 60px; }
+  .hero-title { font-size: 4.5rem; }
+  .hero-visual { display: none; }
+  .resa-wrapper { grid-template-columns: 1fr; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .g-item { grid-column: span 1 !important; grid-row: span 1 !important; height: 160px; }
+  footer { flex-direction: column; text-align: center; padding: 32px 20px; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+
+  <!-- NAV -->
+
+  <nav>
+    <a href="#hero" class="nav-logo">BURN<span>OUT</span></a>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Galerie</a></li>
+      <li><a href="#reservation" class="nav-cta">Réserver</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stripes"></div>
+    <div class="hero-content">
+      <div class="hero-tag">🔥 Street Food — Paris 11e</div>
+      <h1 class="hero-title">
+        BURNOUT
+        <em>BURGERS</em>
+      </h1>
+      <p class="hero-sub">Des burgers qui claquent, une ambiance qui tue. Pas de fioritures — juste de la bonne bouffe faite avec des vraies mains.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">Voir le menu</a>
+        <a href="#reservation" class="btn btn-secondary">Réserver une table</a>
+      </div>
+    </div>
+    <div class="hero-visual">🍔</div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <!-- MENU -->
+
+  <section id="menu">
+    <div class="section-label">Ce qu'on sert</div>
+    <h2 class="section-title reveal">Le Menu</h2>
+
+```
+<div class="menu-filters">
+  <button class="filter-btn active" onclick="filterMenu('all', this)">Tout</button>
+  <button class="filter-btn" onclick="filterMenu('burger', this)">🍔 Burgers</button>
+  <button class="filter-btn" onclick="filterMenu('sides', this)">🍟 Sides</button>
+  <button class="filter-btn" onclick="filterMenu('drinks', this)">🥤 Boissons</button>
+  <button class="filter-btn" onclick="filterMenu('desserts', this)">🍦 Desserts</button>
+</div>
+
+<div class="menu-grid" id="menuGrid">
+  <!-- BURGERS -->
+  <div class="menu-card reveal" data-cat="burger">
+    <span class="card-emoji">🍔</span>
+    <div class="card-name">The Burnout Classic</div>
+    <div class="card-desc">Double steak haché, cheddar fondu, sauce maison, salade, tomate, oignon croustillant.</div>
+    <div class="card-footer">
+      <div class="card-price">12,90€</div>
+      <span class="card-badge badge-hot">🔥 Best-seller</span>
+    </div>
+  </div>
+  <div class="menu-card reveal" data-cat="burger">
+    <span class="card-emoji">🌶️</span>
+    <div class="card-name">Inferno</div>
+    <div class="card-desc">Triple steak, piment jalapeño, sauce sriracha, cheddar ghost pepper, oignon pickles.</div>
+    <div class="card-footer">
+      <div class="card-price">14,90€</div>
+      <span class="card-badge badge-hot">🔥 Piquant</span>
+    </div>
+  </div>
+  <div class="menu-card reveal" data-cat="burger">
+    <span class="card-emoji">🍄</span>
+    <div class="card-name">Smoky Shroom</div>
+    <div class="card-desc">Galette champignons portobello, mozzarella fumée, mayo truffe, roquette, tomate confite.</div>
+    <div class="card-footer">
+      <div class="card-price">13,50€</div>
+      <span class="card-badge badge-vege">🌿 Vegé</span>
+    </div>
+  </div>
+  <div class="menu-card reveal" data-cat="burger">
+    <span class="card-emoji">🧀</span>
+    <div class="card-name">4 Fromages</div>
+    <div class="card-desc">Steak bœuf premium, cheddar, comté, roquefort, mozzarella, sauce au miel.</div>
+    <div class="card-footer">
+      <div class="card-price">15,50€</div>
+      <span class="card-badge badge-new">✨ Nouveau</span>
+    </div>
+  </div>
+  <div class="menu-card reveal" data-cat="burger">
+    <span class="card-emoji">🥓</span>
+    <div class="card-name">Bacon Storm</div>
+    <div class="card-desc">Double steak, triple bacon croustillant, BBQ fumé, cheddar, oignon caramélisé.</div>
+    <div class="card-footer">
+      <div class="card-price">14,20€</div>
+      <span class="card-badge badge-hot">🔥 Populaire</span>
+    </div>
+  </div>
+  <div class="menu-card reveal" data-cat="burger">
+    <span class="card-emoji">🐔</span>
+    <div class="card-name">Crispy Chicken</div>
+    <div class="card-desc">Blanc de poulet pané croustillant, sauce buffalo, coleslaw maison, pickles.</div>
+    <div class="card-footer">
+      <div class="card-price">12,50€</div>
+      <span class="card-badge badge-new">✨ Nouveau</span>
+    </div>
+  </div>
+  <!-- SIDES -->
+  <div class="menu-card reveal" data-cat="sides">
+    <span class="card-emoji">🍟</span>
+    <div class="card-name">Frites Maison</div>
+    <div class="card-desc">Pommes de terre fraîches, assaisonnement sel & poivre ou épices street.</div>
+    <div class="card-footer"><div class="card-price">4,50€</div></div>
+  </div>
+  <div class="menu-card reveal" data-cat="sides">
+    <span class="card-emoji">🧅</span>
+    <div class="card-name">Onion Rings</div>
+    <div class="card-desc">Rondelles d'oignon panées, sauce ranch maison.</div>
+    <div class="card-footer"><div class="card-price">5,90€</div></div>
+  </div>
+  <div class="menu-card reveal" data-cat="sides">
+    <span class="card-emoji">🌽</span>
+    <div class="card-name">Cornes Cheddars</div>
+    <div class="card-desc">Nuggets de maïs, sauce cheddar coulante, ciboulette.</div>
+    <div class="card-footer"><div class="card-price">5,50€</div></div>
+  </div>
+  <!-- DRINKS -->
+  <div class="menu-card reveal" data-cat="drinks">
+    <span class="card-emoji">🥤</span>
+    <div class="card-name">Soda Maison</div>
+    <div class="card-desc">Cola, limonade gingembre, citron-menthe, framboise pétillante.</div>
+    <div class="card-footer"><div class="card-price">3,50€</div></div>
+  </div>
+  <div class="menu-card reveal" data-cat="drinks">
+    <span class="card-emoji">🍺</span>
+    <div class="card-name">Bière Artisanale</div>
+    <div class="card-desc">Sélection IPA, blonde, ambrée — brasseries locales parisiennes.</div>
+    <div class="card-footer"><div class="card-price">5,90€</div></div>
+  </div>
+  <!-- DESSERTS -->
+  <div class="menu-card reveal" data-cat="desserts">
+    <span class="card-emoji">🍦</span>
+    <div class="card-name">Shake XXL</div>
+    <div class="card-desc">Vanille, chocolat ou caramel beurre salé — 500ml de bonheur.</div>
+    <div class="card-footer"><div class="card-price">6,90€</div></div>
+  </div>
+  <div class="menu-card reveal" data-cat="desserts">
+    <span class="card-emoji">🍩</span>
+    <div class="card-name">Donuts Burnout</div>
+    <div class="card-desc">3 donuts glacés maison, glaçage au choix : choco, caramel, fraise.</div>
+    <div class="card-footer"><div class="card-price">5,50€</div></div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section id="gallery">
+    <div class="section-label">L'ambiance</div>
+    <h2 class="section-title reveal">Galerie</h2>
+    <div class="gallery-grid">
+      <div class="g-item reveal">
+        <div class="g-emoji">🍔</div>
+        <div class="g-overlay">The Burnout Classic</div>
+      </div>
+      <div class="g-item reveal">
+        <div class="g-emoji">🔥</div>
+        <div class="g-overlay">L'Inferno</div>
+      </div>
+      <div class="g-item reveal">
+        <div class="g-emoji">🍟</div>
+        <div class="g-overlay">Frites Maison</div>
+      </div>
+      <div class="g-item reveal">
+        <div class="g-emoji">🧀</div>
+        <div class="g-overlay">4 Fromages</div>
+      </div>
+      <div class="g-item reveal">
+        <div class="g-emoji">🥤</div>
+        <div class="g-overlay">Shake XXL</div>
+      </div>
+      <div class="g-item reveal">
+        <div class="g-emoji">🎉</div>
+        <div class="g-overlay">L'ambiance Burnout</div>
+      </div>
+      <div class="g-item reveal">
+        <div class="g-emoji">🥓</div>
+        <div class="g-overlay">Bacon Storm</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+
+  <section id="reservation">
+    <div class="section-label">On vous attend</div>
+    <h2 class="section-title reveal">Réserver<br>une table</h2>
+    <div class="resa-wrapper">
+      <div class="resa-info reveal">
+        <h3>Informations pratiques</h3>
+        <p>Réservez votre table en ligne et on vous garantit une place. On accepte aussi les petits groupes et les événements privés.</p>
+        <div class="info-line"><span class="info-icon">📍</span> 42 Rue Oberkampf, Paris 11e</div>
+        <div class="info-line"><span class="info-icon">⏰</span> Lun–Ven : 12h–23h</div>
+        <div class="info-line"><span class="info-icon">⏰</span> Sam–Dim : 11h–00h</div>
+        <div class="info-line"><span class="info-icon">📞</span> 01 42 XX XX XX</div>
+        <div class="info-line"><span class="info-icon">📧</span> contact@burnout-burgers.fr</div>
+      </div>
+
+```
+  <div class="reveal">
+    <form class="resa-form" id="resaForm" onsubmit="submitResa(event)">
+      <div class="form-row">
+        <div class="field">
+          <label>Prénom</label>
+          <input type="text" placeholder="Ton prénom" required />
+        </div>
+        <div class="field">
+          <label>Nom</label>
+          <input type="text" placeholder="Ton nom" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="ton@email.com" required />
+        </div>
+        <div class="field">
+          <label>Téléphone</label>
+          <input type="tel" placeholder="06 XX XX XX XX" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Date</label>
+          <input type="date" required />
+        </div>
+        <div class="field">
+          <label>Heure</label>
+          <select required>
+            <option value="">Choisir</option>
+            <option>12:00</option><option>12:30</option>
+            <option>13:00</option><option>13:30</option>
+            <option>19:00</option><option>19:30</option>
+            <option>20:00</option><option>20:30</option>
+            <option>21:00</option><option>21:30</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Nombre de personnes</label>
+        <select required>
+          <option value="">Choisir</option>
+          <option>1 personne</option><option>2 personnes</option>
+          <option>3 personnes</option><option>4 personnes</option>
+          <option>5 personnes</option><option>6+ personnes</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Message (optionnel)</label>
+        <textarea placeholder="Allergie, anniversaire, demande spéciale..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Confirmer la réservation →</button>
+    </form>
+    <div class="form-success" id="formSuccess">
+      ✅ Réservation confirmée !<br>
+      <span style="font-size:1rem;font-family:'Barlow',sans-serif;color:rgba(255,255,255,0.5)">On vous attend avec impatience 🔥</span>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="footer-logo">BURN<span>OUT</span></div>
+    <div class="footer-links">
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Galerie</a>
+      <a href="#reservation">Réserver</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-copy">© 2025 Burnout Burgers — Paris</div>
+  </footer>
+
+  <script>
+    // CURSOR
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .menu-card, .g-item').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+    });
+
+    // REVEAL ON SCROLL
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+
+    // MENU FILTER
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+          card.style.opacity = '1';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // FORM SUBMIT
+    function submitResa(e) {
+      e.preventDefault();
+      document.getElementById('resaForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+
+    // SET MIN DATE TO TODAY
+    const dateInput = document.querySelector('input[type="date"]');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+    }
+  </script>
+
+</body>
+</html>
